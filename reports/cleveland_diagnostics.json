@@ -1,0 +1,183 @@
+{
+  "nested_cv": {
+    "logistic_regression": {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "scoring": "roc_auc",
+      "outer_scores": [
+        0.9047,
+        0.904,
+        0.8899,
+        0.9126,
+        0.8811
+      ],
+      "mean": 0.8985,
+      "std": 0.0114
+    },
+    "random_forest": {
+      "key": "random_forest",
+      "name": "Random Forest",
+      "scoring": "roc_auc",
+      "outer_scores": [
+        0.9548,
+        0.8687,
+        0.8654,
+        0.8899,
+        0.8741
+      ],
+      "mean": 0.8906,
+      "std": 0.0332
+    },
+    "svm": {
+      "key": "svm",
+      "name": "SVM (RBF)",
+      "scoring": "roc_auc",
+      "outer_scores": [
+        0.9415,
+        0.8939,
+        0.8829,
+        0.8969,
+        0.8584
+      ],
+      "mean": 0.8947,
+      "std": 0.027
+    },
+    "knn": {
+      "key": "knn",
+      "name": "K-Nearest Neighbors",
+      "scoring": "roc_auc",
+      "outer_scores": [
+        0.9415,
+        0.8704,
+        0.861,
+        0.9108,
+        0.8497
+      ],
+      "mean": 0.8867,
+      "std": 0.0343
+    },
+    "decision_tree": {
+      "key": "decision_tree",
+      "name": "Decision Tree",
+      "scoring": "roc_auc",
+      "outer_scores": [
+        0.8319,
+        0.7854,
+        0.7998,
+        0.8706,
+        0.6941
+      ],
+      "mean": 0.7964,
+      "std": 0.059
+    },
+    "gradient_boosting": {
+      "key": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "scoring": "roc_auc",
+      "outer_scores": [
+        0.9147,
+        0.8333,
+        0.8671,
+        0.8776,
+        0.8759
+      ],
+      "mean": 0.8737,
+      "std": 0.026
+    }
+  },
+  "calibration": {
+    "uncalibrated": {
+      "label": "uncalibrated",
+      "brier_score": 0.1268,
+      "log_loss": 0.4072,
+      "calibration_curve": {
+        "prob_true": [
+          0.04,
+          0.0,
+          0.1667,
+          0.3333,
+          0.1667,
+          0.4167,
+          0.7083,
+          0.8333,
+          0.9583,
+          0.96
+        ],
+        "prob_pred": [
+          0.0863,
+          0.1402,
+          0.211,
+          0.2981,
+          0.368,
+          0.4932,
+          0.6347,
+          0.762,
+          0.8714,
+          0.944
+        ]
+      }
+    },
+    "sigmoid": {
+      "label": "sigmoid",
+      "brier_score": 0.125,
+      "log_loss": 0.4005,
+      "calibration_curve": {
+        "prob_true": [
+          0.04,
+          0.0,
+          0.1667,
+          0.3333,
+          0.1667,
+          0.375,
+          0.75,
+          0.8333,
+          0.9583,
+          0.96
+        ],
+        "prob_pred": [
+          0.0619,
+          0.1051,
+          0.169,
+          0.2528,
+          0.3225,
+          0.4621,
+          0.622,
+          0.7601,
+          0.8775,
+          0.9489
+        ]
+      }
+    },
+    "isotonic": {
+      "label": "isotonic",
+      "brier_score": 0.1226,
+      "log_loss": 0.658,
+      "calibration_curve": {
+        "prob_true": [
+          0.04,
+          0.0385,
+          0.1364,
+          0.2083,
+          0.2917,
+          0.4167,
+          0.6667,
+          0.9167,
+          0.9167,
+          0.96
+        ],
+        "prob_pred": [
+          0.0011,
+          0.0452,
+          0.1173,
+          0.1999,
+          0.2817,
+          0.44,
+          0.6946,
+          0.8719,
+          0.969,
+          0.9989
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+# Multi-Site Heart Disease Risk Prediction
+
+An end-to-end machine-learning project that estimates heart disease risk from
+13 clinical measurements. It is trained on real patients from four hospitals
+and tested on a hospital the model never saw during training.
+
+> Research and portfolio project. **Not a diagnostic device.**
+
+## Why this project is different
+
+Most heart-disease models train and test on the 303-patient Cleveland dataset
+and report about 0.90 AUC. This project uses all **918 patients from 4
+hospitals** (Cleveland, Hungary, Switzerland, VA Long Beach) and asks a
+harder question: *does the model still work at a new hospital?*
+
+| Evaluation | ROC-AUC (Logistic Regression, core10) |
+|---|---:|
+| Pooled 5×5 cross-validation | 0.888 |
+| Held-out hospital: Hungary | 0.884 (95% CI 0.84–0.92) |
+| Held-out hospital: Cleveland | 0.856 (0.81–0.90) |
+| Held-out hospital: VA Long Beach | 0.731 (0.64–0.81) |
+| Held-out hospital: Switzerland | 0.735 (0.51–0.95, only 8 healthy patients) |
+
+![Held-out hospital AUC](reports/figures/site_validation_auc.png)
+
+Key findings (full write-up: [reports/SITE_VALIDATION.md](reports/SITE_VALIDATION.md)):
+- Pooled CV overstates performance by up to about 0.15 AUC compared with a new hospital.
+- A model trained only on Cleveland **misses about half of the sick patients** at hospitals that rarely
+  recorded `thal`/`ca`, because imputing them makes those patients look healthy. A
+  10-feature model without them fixes most of this (sensitivity 0.77–0.85).
+- Logistic Regression matches gradient boosting at this data size.
+
+## Project structure
+
+```
+data/raw/          original UCI files for the four hospitals (CC BY 4.0)
+data/processed/    cleaned CSVs built by scripts/prepare_data.py
+ml/                config, loading, validation and preprocessing
+ml/training/       model registry, CV, tuning, nested CV, calibration, artifacts
+ml/tests/          pytest suite
+scripts/           data prep and experiment scripts
+reports/           results write-ups and figures
+docs/              data notes and data dictionary
+```
+
+## Quickstart
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows; use source .venv/bin/activate elsewhere
+pip install -r requirements.txt
+
+python scripts/prepare_data.py          # raw UCI files -> data/processed/
+python scripts/run_site_validation.py   # leave-one-hospital-out experiments
+python -m ml.training.train             # Cleveland baseline model
+python -m pytest ml/tests -q
+```
+
+## How it's built
+
+- **No leakage:** imputation, scaling and encoding are fit inside the pipeline
+  on training folds only.
+- **Synthetic data stays out of training:** the loader rejects it both by
+  source and by the `is_synthetic` column. It's only for load-testing the app.
+- **Cleaning is visible:** every cleaning step prints what it changed, and
+  raw files are checksummed in [docs/DATA.md](docs/DATA.md).
+- **Reproducible:** fixed seeds, and saved models record their dependency versions.
+
+More detail: [Cleveland baseline](reports/CLEVELAND_BASELINE.md) ·
+[multi-site validation](reports/SITE_VALIDATION.md) ·
+[data dictionary](docs/DATA_DICTIONARY.md)
+
+## Roadmap
+
+- [x] Four-hospital dataset and leave-one-site-out validation
+- [ ] Screening threshold, per-site calibration, SHAP explanations, fairness by sex and age
+- [ ] MLflow tracking and GitHub Actions CI
+- [ ] FastAPI service, Streamlit app, Docker, cloud deployment
+- [ ] Drift monitoring, prediction logging, model card
+- [ ] Population-scale model on CDC BRFSS survey data (400k+ records)
+
+## Data and attribution
+
+UCI Heart Disease dataset (ID 45), CC BY 4.0. Contributors: Andras Janosi
+(Hungarian Institute of Cardiology), William Steinbrunn and Matthias
+Pfisterer (University Hospitals Zurich and Basel), Robert Detrano (V.A. Medical Center, Long Beach,
+and Cleveland Clinic Foundation).
+<https://archive.ics.uci.edu/dataset/45/heart+disease>
