@@ -1,0 +1,81 @@
+{
+  "mean_abs_log_odds": {
+    "chest_pain_type": 0.7312,
+    "oldpeak_eq_st_depression": 0.4419,
+    "sex": 0.4205,
+    "exercise_induced_angina": 0.3922,
+    "max_heart_rate_achieved": 0.3303,
+    "age": 0.2148,
+    "serum_cholesterol_mg_per_dl": 0.1386,
+    "fasting_blood_sugar_gt_120_mg_per_dl": 0.089,
+    "resting_ekg_results": 0.0472,
+    "resting_blood_pressure": 0.0173
+  },
+  "example_patient": {
+    "patient_id": "UCIVAL0000",
+    "predicted_risk": 0.9701,
+    "base_log_odds": 0.0843,
+    "contributions": [
+      {
+        "feature": "oldpeak_eq_st_depression",
+        "value": 3.0,
+        "contribution": 1.061,
+        "direction": "raises risk"
+      },
+      {
+        "feature": "chest_pain_type",
+        "value": 4.0,
+        "contribution": 0.7933,
+        "direction": "raises risk"
+      },
+      {
+        "feature": "exercise_induced_angina",
+        "value": 1.0,
+        "contribution": 0.5311,
+        "direction": "raises risk"
+      },
+      {
+        "feature": "max_heart_rate_achieved",
+        "value": 112.0,
+        "contribution": 0.4013,
+        "direction": "raises risk"
+      },
+      {
+        "feature": "sex",
+        "value": 1.0,
+        "contribution": 0.2739,
+        "direction": "raises risk"
+      },
+      {
+        "feature": "age",
+        "value": 63.0,
+        "contribution": 0.2584,
+        "direction": "raises risk"
+      },
+      {
+        "feature": "resting_ekg_results",
+        "value": 1.0,
+        "contribution": 0.0982,
+        "direction": "raises risk"
+      },
+      {
+        "feature": "fasting_blood_sugar_gt_120_mg_per_dl",
+        "value": 0.0,
+        "contribution": -0.0543,
+        "direction": "lowers risk"
+      },
+      {
+        "feature": "serum_cholesterol_mg_per_dl",
+        "value": 260.0,
+        "contribution": 0.0269,
+        "direction": "raises risk"
+      },
+      {
+        "feature": "resting_blood_pressure",
+        "value": 140.0,
+        "contribution": 0.0055,
+        "direction": "raises risk"
+      }
+    ]
+  }
+}

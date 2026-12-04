@@ -30,12 +30,31 @@ Key findings (full write-up: [reports/SITE_VALIDATION.md](reports/SITE_VALIDATIO
   10-feature model without them fixes most of this (sensitivity 0.77–0.85).
 - Logistic Regression matches gradient boosting at this data size.
 
+### Model v2 (full write-up: [reports/MODEL_V2.md](reports/MODEL_V2.md))
+
+Tuned with Optuna inside nested leave-one-site-out evaluation, so the
+held-out hospital never touches tuning, thresholds or model choice.
+
+- **Logistic Regression beat LightGBM** on held-out hospitals (mean AUC 0.824 vs 0.816).
+- **A shortcut was caught with SHAP.** "Test not recorded" flags were acting as a
+  proxy for the hospital. Removing them kept AUC the same and made the model
+  depend on the patient, not the site.
+- **Thresholds and risk levels need local tuning.** A threshold carried over from other
+  hospitals caught only 79% of sick patients at Hungary. A threshold and
+  intercept set on about 40–90 local patients restore 87–89% sensitivity at every
+  site, and cut Switzerland's calibration error from 0.30 to 0.04.
+- **Fairness gap.** At a shared threshold the model misses 26% of sick women
+  versus 11% of sick men, despite equal AUC.
+
+![Why a patient scored high](reports/figures/shap_example_patient.png)
+
 ## Project structure
 
 ```
 data/raw/          original UCI files for the four hospitals (CC BY 4.0)
 data/processed/    cleaned CSVs built by scripts/prepare_data.py
-ml/                config, loading, validation and preprocessing
+ml/                config, loading, validation, preprocessing,
+                   multi-site helpers (multisite.py) and SHAP (explain.py)
 ml/training/       model registry, CV, tuning, nested CV, calibration, artifacts
 ml/tests/          pytest suite
 scripts/           data prep and experiment scripts
@@ -52,6 +71,8 @@ pip install -r requirements.txt
 
 python scripts/prepare_data.py          # raw UCI files -> data/processed/
 python scripts/run_site_validation.py   # leave-one-hospital-out experiments
+python scripts/evaluate_model_v2.py     # nested evaluation, thresholds, fairness
+python scripts/train_model_v2.py        # final v2 model + SHAP -> models/heart_disease_v2
 python -m ml.training.train             # Cleveland baseline model
 python -m pytest ml/tests -q
 ```
@@ -68,12 +89,13 @@ python -m pytest ml/tests -q
 
 More detail: [Cleveland baseline](reports/CLEVELAND_BASELINE.md) ·
 [multi-site validation](reports/SITE_VALIDATION.md) ·
+[model v2](reports/MODEL_V2.md) ·
 [data dictionary](docs/DATA_DICTIONARY.md)
 
 ## Roadmap
 
 - [x] Four-hospital dataset and leave-one-site-out validation
-- [ ] Screening threshold, per-site calibration, SHAP explanations, fairness by sex and age
+- [x] Model v2: Optuna tuning, screening threshold, per-site calibration, SHAP, fairness by sex and age
 - [ ] MLflow tracking and GitHub Actions CI
 - [ ] FastAPI service, Streamlit app, Docker, cloud deployment
 - [ ] Drift monitoring, prediction logging, model card

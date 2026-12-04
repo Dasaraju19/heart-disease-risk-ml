@@ -1,0 +1,323 @@
+{
+  "target_sensitivity": 0.9,
+  "models": {
+    "logreg": {
+      "name": "Logistic Regression",
+      "mean_auc_reliable_sites": 0.8238,
+      "sites": {
+        "cleveland": {
+          "n": 303,
+          "n_healthy": 164,
+          "disease_rate": 0.4587,
+          "roc_auc": 0.8641,
+          "roc_auc_ci95": [
+            0.8227,
+            0.9051
+          ],
+          "brier": 0.1561,
+          "ece": 0.0885,
+          "mean_predicted_risk": 0.5318,
+          "threshold": 0.4532,
+          "sensitivity": 0.8633,
+          "specificity": 0.6768,
+          "reliable": true,
+          "best_params": {
+            "C": 0.36530062339937536,
+            "class_weight": null
+          }
+        },
+        "hungary": {
+          "n": 293,
+          "n_healthy": 187,
+          "disease_rate": 0.3618,
+          "roc_auc": 0.8567,
+          "roc_auc_ci95": [
+            0.8107,
+            0.9017
+          ],
+          "brier": 0.201,
+          "ece": 0.2267,
+          "mean_predicted_risk": 0.4737,
+          "threshold": 0.477,
+          "sensitivity": 0.7925,
+          "specificity": 0.7914,
+          "reliable": true,
+          "best_params": {
+            "C": 0.001750759072829607,
+            "class_weight": "balanced"
+          }
+        },
+        "switzerland": {
+          "n": 123,
+          "n_healthy": 8,
+          "disease_rate": 0.935,
+          "roc_auc": 0.7304,
+          "roc_auc_ci95": [
+            0.5111,
+            0.9441
+          ],
+          "brier": 0.1838,
+          "ece": 0.3041,
+          "mean_predicted_risk": 0.6309,
+          "threshold": 0.2949,
+          "sensitivity": 0.8957,
+          "specificity": 0.5,
+          "reliable": false,
+          "best_params": {
+            "C": 0.13715085132188023,
+            "class_weight": "balanced"
+          }
+        },
+        "va_long_beach": {
+          "n": 199,
+          "n_healthy": 51,
+          "disease_rate": 0.7437,
+          "roc_auc": 0.7507,
+          "roc_auc_ci95": [
+            0.6673,
+            0.829
+          ],
+          "brier": 0.1647,
+          "ece": 0.1013,
+          "mean_predicted_risk": 0.7003,
+          "threshold": 0.3625,
+          "sensitivity": 0.9324,
+          "specificity": 0.3333,
+          "reliable": true,
+          "best_params": {
+            "C": 0.05725226355315046,
+            "class_weight": null
+          }
+        }
+      }
+    },
+    "lightgbm": {
+      "name": "LightGBM",
+      "mean_auc_reliable_sites": 0.8156,
+      "sites": {
+        "cleveland": {
+          "n": 303,
+          "n_healthy": 164,
+          "disease_rate": 0.4587,
+          "roc_auc": 0.8568,
+          "roc_auc_ci95": [
+            0.8126,
+            0.8999
+          ],
+          "brier": 0.1726,
+          "ece": 0.1313,
+          "mean_predicted_risk": 0.5548,
+          "threshold": 0.4783,
+          "sensitivity": 0.8777,
+          "specificity": 0.5793,
+          "reliable": true,
+          "best_params": {
+            "n_estimators": 142,
+            "learning_rate": 0.014897013127655085,
+            "num_leaves": 27,
+            "min_child_samples": 53,
+            "subsample": 0.6573530940241317,
+            "colsample_bytree": 0.7281074825262296,
+            "reg_lambda": 0.17048102721726205,
+            "subsample_freq": 1
+          }
+        },
+        "hungary": {
+          "n": 293,
+          "n_healthy": 187,
+          "disease_rate": 0.3618,
+          "roc_auc": 0.868,
+          "roc_auc_ci95": [
+            0.8209,
+            0.9123
+          ],
+          "brier": 0.1674,
+          "ece": 0.1551,
+          "mean_predicted_risk": 0.5168,
+          "threshold": 0.5292,
+          "sensitivity": 0.8491,
+          "specificity": 0.754,
+          "reliable": true,
+          "best_params": {
+            "n_estimators": 109,
+            "learning_rate": 0.01529933001280527,
+            "num_leaves": 20,
+            "min_child_samples": 23,
+            "subsample": 0.9346398571038372,
+            "colsample_bytree": 0.6816575736379066,
+            "reg_lambda": 0.003243841052824194,
+            "subsample_freq": 1
+          }
+        },
+        "switzerland": {
+          "n": 123,
+          "n_healthy": 8,
+          "disease_rate": 0.935,
+          "roc_auc": 0.7565,
+          "roc_auc_ci95": [
+            0.5327,
+            0.9688
+          ],
+          "brier": 0.179,
+          "ece": 0.3018,
+          "mean_predicted_risk": 0.6332,
+          "threshold": 0.3067,
+          "sensitivity": 0.9304,
+          "specificity": 0.625,
+          "reliable": false,
+          "best_params": {
+            "n_estimators": 251,
+            "learning_rate": 0.019949224738569207,
+            "num_leaves": 12,
+            "min_child_samples": 48,
+            "subsample": 0.6136755376709402,
+            "colsample_bytree": 0.5881709833453044,
+            "reg_lambda": 0.023937835907329317,
+            "subsample_freq": 1
+          }
+        },
+        "va_long_beach": {
+          "n": 199,
+          "n_healthy": 51,
+          "disease_rate": 0.7437,
+          "roc_auc": 0.722,
+          "roc_auc_ci95": [
+            0.6356,
+            0.8093
+          ],
+          "brier": 0.1823,
+          "ece": 0.1189,
+          "mean_predicted_risk": 0.6763,
+          "threshold": 0.3248,
+          "sensitivity": 0.9122,
+          "specificity": 0.3529,
+          "reliable": true,
+          "best_params": {
+            "n_estimators": 149,
+            "learning_rate": 0.03444328566067277,
+            "num_leaves": 17,
+            "min_child_samples": 58,
+            "subsample": 0.8952861097404249,
+            "colsample_bytree": 0.5502206949898512,
+            "reg_lambda": 0.09663268319430672,
+            "subsample_freq": 1
+          }
+        }
+      }
+    }
+  },
+  "chosen_model": "logreg",
+  "choice_rule": "LightGBM only if its mean AUC beats Logistic Regression by >= 0.01 (gap was -0.0082)",
+  "recalibration": {
+    "cleveland": {
+      "sensitivity_carried_threshold": 0.8608,
+      "specificity_carried_threshold": 0.676,
+      "sensitivity_local_threshold": 0.8724,
+      "specificity_local_threshold": 0.6303,
+      "brier_before": 0.1568,
+      "brier_after": 0.1496,
+      "ece_before": 0.0957,
+      "ece_after": 0.0755,
+      "mean_pred_before": 0.5325,
+      "mean_pred_after": 0.458,
+      "observed_rate": 0.4601,
+      "n_local": 91
+    },
+    "hungary": {
+      "sensitivity_carried_threshold": 0.7928,
+      "specificity_carried_threshold": 0.7893,
+      "sensitivity_local_threshold": 0.8808,
+      "specificity_local_threshold": 0.5518,
+      "brier_before": 0.201,
+      "brier_after": 0.191,
+      "ece_before": 0.2245,
+      "ece_after": 0.1844,
+      "mean_pred_before": 0.474,
+      "mean_pred_after": 0.3572,
+      "observed_rate": 0.3641,
+      "n_local": 88
+    },
+    "switzerland": {
+      "sensitivity_carried_threshold": 0.897,
+      "specificity_carried_threshold": 0.5067,
+      "sensitivity_local_threshold": 0.8864,
+      "specificity_local_threshold": 0.5033,
+      "brier_before": 0.1838,
+      "brier_after": 0.058,
+      "ece_before": 0.3012,
+      "ece_after": 0.0369,
+      "mean_pred_before": 0.6302,
+      "mean_pred_after": 0.9403,
+      "observed_rate": 0.931,
+      "n_local": 37
+    },
+    "va_long_beach": {
+      "sensitivity_carried_threshold": 0.9313,
+      "specificity_carried_threshold": 0.3378,
+      "sensitivity_local_threshold": 0.8867,
+      "specificity_local_threshold": 0.3833,
+      "brier_before": 0.1645,
+      "brier_after": 0.1616,
+      "ece_before": 0.1088,
+      "ece_after": 0.0742,
+      "mean_pred_before": 0.7003,
+      "mean_pred_after": 0.7442,
+      "observed_rate": 0.7429,
+      "n_local": 60
+    }
+  },
+  "fairness": {
+    "by_sex": {
+      "female": {
+        "n": 193,
+        "n_healthy": 143,
+        "disease_rate": 0.2591,
+        "roc_auc": 0.7846,
+        "sensitivity": 0.74,
+        "specificity": 0.8322
+      },
+      "male": {
+        "n": 725,
+        "n_healthy": 267,
+        "disease_rate": 0.6317,
+        "roc_auc": 0.7946,
+        "sensitivity": 0.8908,
+        "specificity": 0.603
+      }
+    },
+    "by_age_group": {
+      "<45": {
+        "n": 178,
+        "n_healthy": 120,
+        "disease_rate": 0.3258,
+        "roc_auc": 0.8103,
+        "sensitivity": 0.7586,
+        "specificity": 0.8917
+      },
+      "45-54": {
+        "n": 293,
+        "n_healthy": 154,
+        "disease_rate": 0.4744,
+        "roc_auc": 0.809,
+        "sensitivity": 0.8345,
+        "specificity": 0.7338
+      },
+      "55-64": {
+        "n": 344,
+        "n_healthy": 105,
+        "disease_rate": 0.6948,
+        "roc_auc": 0.7724,
+        "sensitivity": 0.8996,
+        "specificity": 0.4857
+      },
+      "65+": {
+        "n": 103,
+        "n_healthy": 31,
+        "disease_rate": 0.699,
+        "roc_auc": 0.8172,
+        "sensitivity": 0.9722,
+        "specificity": 0.2903
+      }
+    }
+  }
+}

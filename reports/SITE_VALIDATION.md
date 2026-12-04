@@ -88,15 +88,13 @@ sites show what real data looks like: different missingness, different disease r
    threshold and the training-set calibration do not transfer. Recalibrating per site or
    tuning the threshold is needed before deployment.
 
-## 5. Next steps
+## 5. What came next
 
-The default multi-site model will be **core10 with missing indicators**, with
-Logistic Regression as the baseline. It is about as accurate where the data
-is good and fails more safely (higher sensitivity) where it is sparse.
-Results will lead with leave-one-site-out numbers, with pooled CV alongside.
+These results set the direction for [model v2](MODEL_V2.md):
+- Use the core10 features with Logistic Regression as the baseline. It is
+  about as accurate where data is good, and safer where it is sparse.
+- Lead with leave-one-site-out numbers.
+- Add a screening threshold, per-site recalibration, SHAP and Optuna tuning.
 
-Still to do:
-- Choose a high-sensitivity threshold for screening
-- Recalibrate per site
-- Add SHAP explanations
-- Tune hyperparameters with leave-one-site-out as the outer loop
+Model v2 also dropped the missing-value indicators, after SHAP showed they
+were acting as a stand-in for the hospital.
