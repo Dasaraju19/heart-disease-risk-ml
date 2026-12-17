@@ -134,14 +134,6 @@ More detail: [Cleveland baseline](reports/CLEVELAND_BASELINE.md) ·
 [model v2](reports/MODEL_V2.md) ·
 [data dictionary](docs/DATA_DICTIONARY.md)
 
-## Roadmap
-
-- [x] Four-hospital dataset and leave-one-site-out validation
-- [x] Model v2: Optuna tuning, screening threshold, per-site calibration, SHAP, fairness by sex and age
-- [x] FastAPI service, Streamlit app, Docker, GitHub Actions CI
-- [ ] Cloud deployment, MLflow tracking
-- [ ] Drift monitoring, prediction logging, model card
-- [ ] Population-scale model on CDC BRFSS survey data (400k+ records)
 
 ## Data and attribution
 
