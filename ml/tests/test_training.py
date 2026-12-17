@@ -14,9 +14,7 @@ from ml.training.model_registry import build_pipeline, get_model_specs
 from ml.training.split import stratified_split
 
 
-# --------------------------------------------------------------------------- #
 # Fixtures: a small but learnable 2-class dataset in our schema
-# --------------------------------------------------------------------------- #
 @pytest.fixture
 def learnable_df() -> pd.DataFrame:
     rng = np.random.default_rng(0)
@@ -51,9 +49,7 @@ def _xy(df):
     return x, y
 
 
-# --------------------------------------------------------------------------- #
 # Split / stratification
-# --------------------------------------------------------------------------- #
 def test_split_is_reproducible(learnable_df):
     x, y = _xy(learnable_df)
     s1 = stratified_split(x, y)
@@ -78,9 +74,7 @@ def test_split_requires_two_classes():
         stratified_split(x, y)
 
 
-# --------------------------------------------------------------------------- #
 # Registry
-# --------------------------------------------------------------------------- #
 def test_registry_has_six_models():
     specs = get_model_specs()
     assert len(specs) == 6
@@ -108,9 +102,7 @@ def test_build_pipeline_fits_and_predicts(learnable_df):
     assert set(np.unique(preds)) <= {0, 1}
 
 
-# --------------------------------------------------------------------------- #
 # Metrics / specificity
-# --------------------------------------------------------------------------- #
 def test_specificity_perfect_negatives():
     # All actual negatives predicted negative -> specificity 1.0
     y_true = [0, 0, 0, 1]
@@ -146,9 +138,7 @@ def test_compute_metrics_with_probabilities():
     assert m.pr_auc is not None
 
 
-# --------------------------------------------------------------------------- #
 # Artifacts / metadata
-# --------------------------------------------------------------------------- #
 def test_save_and_load_artifact_roundtrip(tmp_path, monkeypatch, learnable_df):
     # Redirect MODELS_DIR to a temp location so we never touch real artifacts.
     monkeypatch.setattr(artifacts, "MODELS_DIR", tmp_path / "models")
@@ -205,9 +195,7 @@ def test_feature_schema_is_complete_and_serializable():
     json.dumps(schema)
 
 
-# --------------------------------------------------------------------------- #
 # Leakage prevention (CV uses pipelines; preprocessing not pre-fit on full data)
-# --------------------------------------------------------------------------- #
 def test_cross_validate_runs_through_pipeline(learnable_df):
     x, y = _xy(learnable_df)
     spec = get_model_specs()["logistic_regression"]

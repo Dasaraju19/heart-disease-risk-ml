@@ -97,8 +97,8 @@ def compare_calibration(
 
     All probabilities are obtained via CV on the training data only. The
     calibrated variants wrap the base estimator in CalibratedClassifierCV, which
-    fits calibration on inner folds — so this remains leakage-safe when scored
-    through cross_val_predict.
+    fits calibration on inner folds, so this stays leakage-safe inside
+    cross_val_predict.
     """
     results: dict[str, CalibrationMetrics] = {}
 

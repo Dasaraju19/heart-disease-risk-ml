@@ -36,7 +36,7 @@ def _dependency_versions() -> dict[str, str]:
         try:
             m = __import__(mod)
             versions[mod] = getattr(m, "__version__", "unknown")
-        except Exception:  # pragma: no cover - defensive
+        except Exception:  # pragma: no cover
             versions[mod] = "not_installed"
     return versions
 
@@ -158,8 +158,8 @@ def save_artifact(
     )
 
     if set_current:
-        # Record a project-relative path when possible, else absolute. This
-        # stays robust if MODELS_DIR is relocated (e.g. tests, deployments).
+        # Relative path when possible, so the pointer still works if the
+        # project folder moves.
         try:
             model_dir = str(paths.version_dir.relative_to(PROJECT_ROOT))
         except ValueError:

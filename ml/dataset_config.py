@@ -23,9 +23,7 @@ UCI_MULTISITE_PATH: Path = PROCESSED_DIR / "uci_multisite.csv"
 SYNTHETIC_PATH: Path = DATA_DIR / "synthetic" / "heart_synthetic.csv"
 
 
-# --------------------------------------------------------------------------- #
 # Dataset sources
-# --------------------------------------------------------------------------- #
 class DatasetKind(str, Enum):
     REAL = "real"
     SYNTHETIC = "synthetic"
@@ -73,9 +71,7 @@ CLINICAL_TRAINING_SOURCES: frozenset[str] = frozenset(
 )
 
 
-# --------------------------------------------------------------------------- #
 # Schema
-# --------------------------------------------------------------------------- #
 PATIENT_ID: str = "patient_id"
 TARGET: str = "heart_disease_present"
 SYNTHETIC_MARKER: str = "is_synthetic"
@@ -141,9 +137,7 @@ NUMERIC_RANGES: Mapping[str, tuple[float, float]] = {
 }
 
 
-# --------------------------------------------------------------------------- #
 # UCI encoding
-# --------------------------------------------------------------------------- #
 UCI_COLUMN_RENAME: Mapping[str, str] = {
     "age": "age",
     "sex": "sex",

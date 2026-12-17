@@ -1,4 +1,4 @@
-# Model v2: a multi-hospital model, evaluated honestly
+# Model v2: multi-hospital model
 
 **Model:** Logistic Regression on 10 clinical features, trained on all 918
 patients from four hospitals.

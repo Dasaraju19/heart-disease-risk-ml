@@ -86,7 +86,7 @@ def client(predictor):
         yield c
 
 
-# --- Predictor ---------------------------------------------------------------
+# Predictor
 
 def test_high_and_low_patients_are_separated(predictor):
     high = predictor.predict(HIGH)
@@ -139,7 +139,7 @@ def test_unknown_site_is_rejected(predictor):
         predictor.predict(LOW, site="mars")
 
 
-# --- API ---------------------------------------------------------------------
+# API
 
 def test_health(client):
     r = client.get("/health")

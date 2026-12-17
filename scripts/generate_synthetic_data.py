@@ -17,9 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# --------------------------------------------------------------------------- #
 # Configuration
-# --------------------------------------------------------------------------- #
 RANDOM_SEED = 42
 N_RECORDS = 50_000
 
@@ -208,8 +206,7 @@ def _sample_categorical(rng, logits: np.ndarray, labels: list) -> np.ndarray:
 def main() -> None:
     df = generate(N_RECORDS, RANDOM_SEED)
 
-    # Guarantee no duplicate rows. With a 50k continuous-feature set this is
-    # already effectively impossible, but we enforce it explicitly.
+    # Duplicates are very unlikely with 50k continuous rows, but drop any anyway.
     before = len(df)
     df = df.drop_duplicates(subset=[c for c in df.columns if c != "patient_id"])
     if len(df) < before:

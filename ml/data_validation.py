@@ -64,7 +64,7 @@ def validate_schema(
     source_label: str = "dataset",
     require_target: bool = True,
 ) -> ValidationReport:
-    """Validate ``df`` against the canonical schema.
+    """Validate ``df`` against the project schema.
 
     Parameters
     ----------

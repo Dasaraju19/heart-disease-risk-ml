@@ -1,4 +1,4 @@
-"""Honest evaluation of the multi-site model (nested leave-one-site-out).
+"""Evaluate the multi-site model with nested leave-one-site-out.
 
 For each hospital in turn:
 1. Hold it out completely.

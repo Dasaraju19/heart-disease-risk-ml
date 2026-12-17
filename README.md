@@ -1,17 +1,19 @@
 # Multi-Site Heart Disease Risk Prediction
 
-An end-to-end machine-learning project that estimates heart disease risk from
-13 clinical measurements. It is trained on real patients from four hospitals
-and tested on a hospital the model never saw during training.
+Predicts heart disease risk from 10 routine clinical measurements. The model is
+trained on 918 real patients from four hospitals, and every number reported
+here comes from testing on a hospital the model never saw during training.
 
-> Research and portfolio project. **Not a diagnostic device.**
+Research and portfolio project, not a diagnostic device.
 
-## Why this project is different
+![Heart Risk Check app](reports/figures/app_overview.png)
 
-Most heart-disease models train and test on the 303-patient Cleveland dataset
-and report about 0.90 AUC. This project uses all **918 patients from 4
-hospitals** (Cleveland, Hungary, Switzerland, VA Long Beach) and asks a
-harder question: *does the model still work at a new hospital?*
+## The question
+
+Most heart disease models are trained and tested on the 303-patient Cleveland
+dataset and report about 0.90 AUC. I used all four UCI hospitals (Cleveland,
+Hungary, Switzerland, VA Long Beach) and asked whether the model still works
+at a hospital it hasn't seen.
 
 | Evaluation | ROC-AUC (Logistic Regression, core10) |
 |---|---:|
@@ -23,28 +25,30 @@ harder question: *does the model still work at a new hospital?*
 
 ![Held-out hospital AUC](reports/figures/site_validation_auc.png)
 
-Key findings (full write-up: [reports/SITE_VALIDATION.md](reports/SITE_VALIDATION.md)):
+What came out of it ([full write-up](reports/SITE_VALIDATION.md)):
 - Pooled CV overstates performance by up to about 0.15 AUC compared with a new hospital.
-- A model trained only on Cleveland **misses about half of the sick patients** at hospitals that rarely
-  recorded `thal`/`ca`, because imputing them makes those patients look healthy. A
-  10-feature model without them fixes most of this (sensitivity 0.77–0.85).
-- Logistic Regression matches gradient boosting at this data size.
+- A model trained only on Cleveland misses about half of the sick patients at
+  hospitals that rarely recorded `thal`/`ca`. Imputing those values makes the
+  patients look healthy. Dropping the three sparse features (core10) fixes most
+  of it (sensitivity 0.77–0.85).
+- Logistic Regression is as good as gradient boosting at this data size.
 
-### Model v2 (full write-up: [reports/MODEL_V2.md](reports/MODEL_V2.md))
+## Model v2
 
-Tuned with Optuna inside nested leave-one-site-out evaluation, so the
-held-out hospital never touches tuning, thresholds or model choice.
+Tuned with Optuna inside nested leave-one-site-out evaluation, so the held-out
+hospital never touches tuning, thresholds or model choice
+([full write-up](reports/MODEL_V2.md)).
 
-- **Logistic Regression beat LightGBM** on held-out hospitals (mean AUC 0.824 vs 0.816).
-- **A shortcut was caught with SHAP.** "Test not recorded" flags were acting as a
-  proxy for the hospital. Removing them kept AUC the same and made the model
-  depend on the patient, not the site.
-- **Thresholds and risk levels need local tuning.** A threshold carried over from other
-  hospitals caught only 79% of sick patients at Hungary. A threshold and
-  intercept set on about 40–90 local patients restore 87–89% sensitivity at every
-  site, and cut Switzerland's calibration error from 0.30 to 0.04.
-- **Fairness gap.** At a shared threshold the model misses 26% of sick women
-  versus 11% of sick men, despite equal AUC.
+- Logistic Regression beat LightGBM on held-out hospitals (mean AUC 0.824 vs 0.816).
+- SHAP caught a shortcut. "Test not recorded" flags were standing in for the
+  hospital. Removing them kept AUC the same, and the model now depends on the
+  patient instead of the site.
+- Thresholds need local tuning. A threshold carried over from other hospitals
+  caught only 79% of sick patients at Hungary. Setting the threshold and
+  intercept on 40–90 local patients brings every site to 87–89% sensitivity
+  and cuts Switzerland's calibration error from 0.30 to 0.04.
+- At one shared threshold the model misses 26% of sick women versus 11% of
+  sick men, even though AUC is the same for both.
 
 ![Why a patient scored high](reports/figures/shap_example_patient.png)
 
@@ -116,13 +120,14 @@ calls the API inside it.
 
 ## How it's built
 
-- **No leakage:** imputation, scaling and encoding are fit inside the pipeline
-  on training folds only.
-- **Synthetic data stays out of training:** the loader rejects it both by
-  source and by the `is_synthetic` column. It's only for load-testing the app.
-- **Cleaning is visible:** every cleaning step prints what it changed, and
-  raw files are checksummed in [docs/DATA.md](docs/DATA.md).
-- **Reproducible:** fixed seeds, and saved models record their dependency versions.
+- Imputation, scaling and encoding are fit inside the pipeline, on training
+  folds only, so nothing leaks from the test data.
+- The synthetic data generator is only for load-testing the app. The loader
+  refuses it for training, both by source and by its `is_synthetic` column.
+- Every cleaning step prints what it changed, and the raw files are
+  checksummed in [docs/DATA.md](docs/DATA.md).
+- Seeds are fixed, and each saved model records the library versions it was
+  trained with.
 
 More detail: [Cleveland baseline](reports/CLEVELAND_BASELINE.md) ·
 [multi-site validation](reports/SITE_VALIDATION.md) ·

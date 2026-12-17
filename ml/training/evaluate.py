@@ -105,9 +105,7 @@ def compute_metrics(y_true, y_pred, y_prob=None) -> MetricSet:
     )
 
 
-# --------------------------------------------------------------------------- #
 # Plotting (saved to disk)
-# --------------------------------------------------------------------------- #
 def plot_confusion_matrix(y_true, y_pred, out_path: Path, title: str) -> None:
     cm = confusion_matrix(y_true, y_pred, labels=[0, 1])
     disp = ConfusionMatrixDisplay(
@@ -157,7 +155,7 @@ def plot_model_comparison(
     ax.bar(range(len(names)), values)
     ax.set_ylim(0, 1.05)
     ax.set_ylabel(metric)
-    ax.set_title(f"Model comparison — CV mean {metric}")
+    ax.set_title(f"Model comparison: CV mean {metric}")
     ax.set_xticks(range(len(names)))
     ax.set_xticklabels(names, rotation=30, ha="right")
     fig.tight_layout()

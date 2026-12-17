@@ -72,17 +72,17 @@ def run(version: str = MODEL_VERSION) -> dict:
     REPORTS_PLOTS_DIR.mkdir(parents=True, exist_ok=True)
     evaluate.plot_confusion_matrix(
         split.y_test, y_pred, REPORTS_PLOTS_DIR / "confusion_matrix.png",
-        f"{selected_spec.name} — test confusion matrix")
+        f"{selected_spec.name}: test confusion matrix")
     evaluate.plot_model_comparison(
         {k: outcome.cv_results[k].means for k in outcome.cv_results},
         "roc_auc", REPORTS_PLOTS_DIR / "model_comparison_roc_auc.png")
     if y_prob is not None:
         evaluate.plot_roc_curve(
             split.y_test, y_prob, REPORTS_PLOTS_DIR / "roc_curve.png",
-            f"{selected_spec.name} — test ROC")
+            f"{selected_spec.name}: test ROC")
         evaluate.plot_pr_curve(
             split.y_test, y_prob, REPORTS_PLOTS_DIR / "pr_curve.png",
-            f"{selected_spec.name} — test PR")
+            f"{selected_spec.name}: test PR")
 
     # Save the artifact
     cv_results_serializable = {

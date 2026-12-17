@@ -32,7 +32,7 @@ def build_preprocessor(
         If True, apply ``StandardScaler`` to numeric features (for
         scale-sensitive models). If False, skip scaling (for tree models).
     numeric_features, categorical_features:
-        Feature subsets to use. Default: the full canonical 13-feature schema.
+        Feature subsets to use. Default: all 13 features.
     add_missing_indicator:
         If True, imputers also emit a binary "was missing" column per feature
         that had missing values during fit. Useful for multi-site data where

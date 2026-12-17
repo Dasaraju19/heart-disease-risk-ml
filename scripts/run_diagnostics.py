@@ -80,7 +80,7 @@ def main() -> None:
 
     calibration.plot_calibration_curves(
         calib, PLOTS_DIR / "calibration_curves.png",
-        "Logistic Regression — calibration (train CV)")
+        "Logistic Regression calibration (train CV)")
 
     # machine-readable dump
     out = {

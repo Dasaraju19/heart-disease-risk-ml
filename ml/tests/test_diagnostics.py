@@ -49,9 +49,7 @@ def _xy(df):
     return df[[c for c in cfg.FEATURE_ORDER]], df[cfg.TARGET]
 
 
-# --------------------------------------------------------------------------- #
 # Stability-adjusted ranking
-# --------------------------------------------------------------------------- #
 def test_stability_adjusted_score_formula():
     """selection_score must equal roc_auc_mean - 0.5 * roc_auc_std."""
     cv = CVResult(
@@ -93,9 +91,7 @@ def test_compare_models_selects_reasonable_model(learnable_df):
     assert scores == sorted(scores, reverse=True)
 
 
-# --------------------------------------------------------------------------- #
 # Nested CV isolation
-# --------------------------------------------------------------------------- #
 def test_nested_cv_returns_outer_scores(learnable_df):
     x, y = _xy(learnable_df)
     spec = ModelSpec(
@@ -123,9 +119,7 @@ def test_nested_cv_is_reproducible(learnable_df):
     assert r1.outer_scores == r2.outer_scores
 
 
-# --------------------------------------------------------------------------- #
 # Calibration metrics
-# --------------------------------------------------------------------------- #
 def test_brier_perfect_predictions():
     m = calibration.evaluate_calibration([0, 1, 0, 1], [0.0, 1.0, 0.0, 1.0],
                                          label="perfect", n_bins=2)
@@ -192,9 +186,7 @@ def test_plot_calibration_curves_writes_file(tmp_path, learnable_df):
     assert target.exists()
 
 
-# --------------------------------------------------------------------------- #
 # Clinical disclaimer in metadata
-# --------------------------------------------------------------------------- #
 def test_clinical_disclaimer_mentions_key_safety_points():
     text = CLINICAL_DISCLAIMER.lower()
     assert "not a diagnostic" in text
