@@ -15,7 +15,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.predictor import LABELS, NEW_SITE, InvalidPatient, Predictor  # noqa: E402
+from app.predictor import LABELS, NEW_SITE, InvalidPatient, Predictor, train_if_missing  # noqa: E402
 from ml.dataset_config import NUMERIC_RANGES  # noqa: E402
 
 ORANGE, BLUE = "#F47230", "#1B64BE"
@@ -71,6 +71,8 @@ EXAMPLES = {
 
 @st.cache_resource
 def load_predictor() -> Predictor:
+    with st.spinner("First start: training the model, this takes about a minute..."):
+        train_if_missing()
     return Predictor.load()
 
 
@@ -209,8 +211,8 @@ def main() -> None:
 
     try:
         predictor = load_predictor()
-    except FileNotFoundError as e:
-        st.error(str(e))
+    except Exception as e:  # noqa: BLE001
+        st.error(f"Could not load the model: {e}")
         st.stop()
 
     site = st.selectbox("Hospital", list(SITE_NAMES), format_func=SITE_NAMES.get,

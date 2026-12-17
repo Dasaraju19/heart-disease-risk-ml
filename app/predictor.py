@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
+import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -76,6 +78,15 @@ def default_model_dir() -> Path:
         )
     rel = json.loads(pointer.read_text(encoding="utf-8"))["model_dir"]
     return cfg.PROJECT_ROOT / Path(rel.replace("\\", "/"))
+
+
+def train_if_missing() -> None:
+    """Train the v2 model if there is none yet (e.g. a fresh cloud deploy)."""
+    try:
+        default_model_dir()
+    except FileNotFoundError:
+        script = cfg.PROJECT_ROOT / "scripts" / "train_model_v2.py"
+        subprocess.run([sys.executable, str(script), "--force"], cwd=cfg.PROJECT_ROOT, check=True)
 
 
 class Predictor:
