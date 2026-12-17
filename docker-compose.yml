@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    image: heart-disease-risk
+    ports:
+      - "8000:8000"
+
+  ui:
+    image: heart-disease-risk
+    depends_on:
+      - api
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "8501:8501"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8501/_stcore/health"]

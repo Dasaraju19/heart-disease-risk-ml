@@ -1,0 +1,11 @@
+.git
+.github
+.claude
+.venv
+venv
+legacy
+models
+data/synthetic
+docs
+**/__pycache__
+.pytest_cache

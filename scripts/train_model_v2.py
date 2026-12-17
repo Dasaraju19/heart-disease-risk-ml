@@ -134,7 +134,7 @@ def main(force: bool) -> None:
         "limitations": [
             "918 patients from four hospitals, collected around 1988.",
             "Mostly male (79%) and selected for angiography.",
-            "Lower sensitivity for women (0.74 vs 0.90 for men) at the shared threshold.",
+            "Lower sensitivity for women (0.74 vs 0.89 for men) at the shared threshold.",
             "Risk levels and thresholds need local recalibration at a new hospital.",
         ],
     }

@@ -57,6 +57,7 @@ ml/                config, loading, validation, preprocessing,
                    multi-site helpers (multisite.py) and SHAP (explain.py)
 ml/training/       model registry, CV, tuning, nested CV, calibration, artifacts
 ml/tests/          pytest suite
+app/               prediction service, FastAPI API, Streamlit screen (+ tests)
 scripts/           data prep and experiment scripts
 reports/           results write-ups and figures
 docs/              data notes and data dictionary
@@ -74,8 +75,44 @@ python scripts/run_site_validation.py   # leave-one-hospital-out experiments
 python scripts/evaluate_model_v2.py     # nested evaluation, thresholds, fairness
 python scripts/train_model_v2.py        # final v2 model + SHAP -> models/heart_disease_v2
 python -m ml.training.train             # Cleveland baseline model
-python -m pytest ml/tests -q
+python -m pytest ml/tests app/tests -q
 ```
+
+## Run the app
+
+The API and the Streamlit screen share one `Predictor` (`app/predictor.py`), so
+they validate, fill missing values, apply thresholds and explain predictions
+the same way. Both need a trained model (`python scripts/train_model_v2.py`).
+
+```bash
+uvicorn app.api:app --reload             # API at http://127.0.0.1:8000/docs
+streamlit run app/streamlit_app.py       # screen at http://localhost:8501
+```
+
+Or with Docker. The image trains the model from the committed data while it
+builds, so no pickled model is stored in git:
+
+```bash
+docker compose up --build                # API on :8000, screen on :8501
+```
+
+| Endpoint | What it does |
+|---|---|
+| `POST /predict` | Risk, screening decision for the chosen hospital, filled-in values and a per-feature SHAP breakdown |
+| `GET /model-info` | Model card as JSON: features, thresholds, held-out accuracy per hospital, limitations |
+| `GET /health` | Service and model status |
+
+```bash
+curl -X POST localhost:8000/predict -H "Content-Type: application/json" \
+  -d '{"site": "new", "patient": {"age": 62, "sex": 1, "chest_pain_type": 4, "oldpeak_eq_st_depression": 2.4}}'
+```
+
+Only age, sex and chest pain type are required. Anything left out is treated
+as not recorded and filled from the training data, and the response says
+which values were filled. Out-of-range values are rejected with a 422.
+
+GitHub Actions runs the tests on every push, then builds the Docker image and
+calls the API inside it.
 
 ## How it's built
 
@@ -96,8 +133,8 @@ More detail: [Cleveland baseline](reports/CLEVELAND_BASELINE.md) ·
 
 - [x] Four-hospital dataset and leave-one-site-out validation
 - [x] Model v2: Optuna tuning, screening threshold, per-site calibration, SHAP, fairness by sex and age
-- [ ] MLflow tracking and GitHub Actions CI
-- [ ] FastAPI service, Streamlit app, Docker, cloud deployment
+- [x] FastAPI service, Streamlit app, Docker, GitHub Actions CI
+- [ ] Cloud deployment, MLflow tracking
 - [ ] Drift monitoring, prediction logging, model card
 - [ ] Population-scale model on CDC BRFSS survey data (400k+ records)
 

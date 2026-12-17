@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest ml/tests app/tests -q
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (trains the model)
+        run: docker build -t heart-disease-risk .
+      - name: Smoke-test the API
+        run: |
+          docker run -d --name api -p 8000:8000 heart-disease-risk
+          for i in $(seq 1 30); do curl -fs localhost:8000/health && break; sleep 2; done
+          curl -fs localhost:8000/model-info > /dev/null
+          curl -fs -X POST localhost:8000/predict -H 'Content-Type: application/json' \
+            -d '{"site":"new","patient":{"age":62,"sex":1,"chest_pain_type":4,"oldpeak_eq_st_depression":2.4}}'
+      - if: always()
+        run: docker logs api || true
