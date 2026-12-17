@@ -4,9 +4,11 @@ Predicts heart disease risk from 10 routine clinical measurements. The model is
 trained on 918 real patients from four hospitals, and every number reported
 here comes from testing on a hospital the model never saw during training.
 
+**Try it live: https://heart-disease-risk-check.streamlit.app/**
+
 Research and portfolio project, not a diagnostic device.
 
-![Heart Risk Check app](reports/figures/app_overview.png)
+[![Heart Risk Check app](reports/figures/app_overview.png)](https://heart-disease-risk-check.streamlit.app/)
 
 ## The question
 
